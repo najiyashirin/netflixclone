@@ -16,6 +16,7 @@
 }
 .navbar-left img{
     width: 90px;
+    cursor: pointer;
 
 }
 .navbar-left ul{

@@ -1,43 +1,38 @@
 import React, { useEffect } from 'react'
 import Home from './pages/Home/Home.jsx'
-import { Routes,Route, useNavigate } from 'react-router-dom'
+import { Routes, Route, useNavigate } from 'react-router-dom'
 import Login from './pages/Login/Login.jsx'
 import Watcher from './pages/Watcher/Watcher.jsx'
 import { onAuthStateChanged } from 'firebase/auth'
-import {auth} from './firebase'
-import { ToastContainer, toast } from 'react-toastify'
+import { auth } from './firebase'
+import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import { MovieProvider } from './context/MovieContext'
 
 function App() {
+  const navigate = useNavigate()
 
-
-  const navigate=useNavigate();
-
-useEffect(()=>{
-    onAuthStateChanged(auth,async (user)=>{
-      if(user){
-        console.log("Logged In");
+  useEffect(() => {
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        console.log("Logged In")
         navigate('/')
-        
-      }else{
-        console.log("Logged Out");
-        navigate('/login');
-        
+      } else {
+        console.log("Logged Out")
+        navigate('/login')
       }
     })
-},[])
+  }, [])
 
   return (
-    <div>
+    <MovieProvider>
       <ToastContainer theme='dark'/>
       <Routes>
         <Route path='/' element={<Home/>}/>
         <Route path='/login' element={<Login/>}/>
-        <Route path='/watcher/:id'element={<Watcher/>}/>
-
+        <Route path='/watcher/:id' element={<Watcher/>}/>
       </Routes>
- 
-    </div>
+    </MovieProvider>
   )
 }
 
